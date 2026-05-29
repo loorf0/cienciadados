@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concorrência Cotas | UEPG & UTFPR-PG (2016-2025)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#"> Concorrência Cotas</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#grafico">Gráfico</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tabela">Tabela</a></li>
+          <li class="nav-item"><a class="nav-link" href="#calculadora">Calculadora</a></li>
+          <li class="nav-item"><a class="nav-link" href="#analise">Análise</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="bg-light py-5 text-center">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Análise de Concorrência em Cotas Públicas</h1>
+      <p class="lead">UEPG e UTFPR-PG • 2016 a 2025</p>
+      <div class="mt-4">
+        <button class="btn btn-primary btn-lg me-3" onclick="filtrarUniversidade('UEPG')">UEPG</button>
+        <button class="btn btn-outline-primary btn-lg" onclick="filtrarUniversidade('UTFPR')">UTFPR-PG</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container my-5">
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Selecione a Universidade:</label>
+        <select id="universidadeSelect" class="form-select" onchange="atualizarGrafico()">
+          <option value="all">Todas</option>
+          <option value="UEPG">UEPG</option>
+          <option value="UTFPR">UTFPR-PG</option>
+        </select>
+      </div>
+    </div>
+
+<section id="grafico" class="mb-5">
+  <h2>Gráfico de Concorrência</h2>
+  
+  <div class="row">
+    <div class="col-lg-6 mb-4">
+      <h4 class="text-center text-primary">📍 UEPG</h4>
+      <div class="chart-container">
+        <canvas id="chartUEPG"></canvas>
+      </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+      <h4 class="text-center text-success">📍 UTFPR-PG</h4>
+      <div class="chart-container">
+        <canvas id="chartUTFPR"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    </div>
+    <section id="calculadora" class="mb-5 bg-light p-4 rounded">
+      <h2>Calculadora de Chance</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <label>Curso:</label>
+          <select id="cursoCalc" class="form-select"></select>
+        </div>
+        <div class="col-md-6">
+          <label>Sua Nota (0-1000):</label>
+          <input type="number" id="notaInput" class="form-control" placeholder="Ex: 820" min="0" max="1000">
+        </div>
+      </div>
+      <button class="btn btn-success mt-3" onclick="calcularChance()">Calcular Chance</button>
+      <div id="resultadoCalc" class="mt-3 fw-bold"></div>
+    </section>
+
+    <section id="analise">
+      <h2>Respostas das Questões</h2>
+      <div class="accordion" id="analiseAccordion">
+
+      </div>
+    </section>
+  </div>
+
+  <footer class="bg-dark text-white py-4 text-center">
+    <p>Esse vai ser o melhor site </p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
